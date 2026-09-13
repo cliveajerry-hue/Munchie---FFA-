@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FFA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1C2620; --paper:#EDEFE9; --card:#FFFFFF;
+  --amber:#E8A33D; --amber-deep:#C9821F;
+  --mist:#6E766C; --hairline:#DDE1D8;
+  --mcd:#C1440E; --wendys:#A6314C; --harv:#1E4E8C; --bk:#D2691E;
+  --popeyes:#E8701A; --pp:#C9821F; --aw:#8B5A2B; --generic:#6E766C;
+}
+*{box-sizing:border-box;}
+body{
+  margin:0; background:#0E120F; min-height:100vh;
+  display:flex; align-items:center; justify-content:center; padding:24px;
+  font-family:'Inter',-apple-system,sans-serif;
+}
+.phone{
+  width:390px; height:844px; background:var(--paper);
+  border-radius:44px; border:10px solid #101410;
+  box-shadow:0 30px 60px rgba(0,0,0,.45);
+  overflow:hidden; position:relative; display:flex; flex-direction:column;
+}
+.statusbar{display:flex;justify-content:space-between;align-items:center;padding:16px 26px 4px;font-size:14px;font-weight:600;color:var(--ink);flex-shrink:0;}
+.header{padding:10px 24px 8px;flex-shrink:0;}
+.header h1{margin:0;font-family:'Fraunces',serif;font-weight:700;font-size:28px;color:var(--ink);letter-spacing:-.01em;}
+.header .sub{margin:4px 0 0;font-size:12.5px;color:var(--mist);line-height:1.4;}
+.eyebrow-row{display:flex;align-items:baseline;justify-content:space-between;}
+.count{font-size:11px;font-weight:700;color:var(--amber-deep);background:rgba(232,163,61,.15);padding:3px 9px;border-radius:20px;}
+.search-bar{margin:10px 24px 4px;background:var(--card);border:1px solid var(--hairline);border-radius:14px;padding:11px 13px;display:flex;align-items:center;gap:9px;flex-shrink:0;}
+.search-bar svg{width:17px;height:17px;color:var(--mist);flex-shrink:0;}
+.search-bar input{border:none;outline:none;background:transparent;font-family:'Inter',sans-serif;font-size:14px;color:var(--ink);width:100%;}
+.chips{display:flex;gap:7px;overflow-x:auto;padding:10px 24px 2px;flex-shrink:0;scrollbar-width:none;}
+.chips::-webkit-scrollbar{display:none;}
+.chip{flex-shrink:0;padding:5px 12px;background:var(--card);border:1px solid var(--hairline);border-radius:20px;font-size:11.5px;font-weight:600;color:var(--mist);cursor:pointer;font-family:inherit;}
+.chip.active{background:var(--amber);border-color:var(--amber);color:#fff;}
+.content{flex:1;overflow-y:auto;padding:10px 0 90px;scrollbar-width:none;}
+.content::-webkit-scrollbar{display:none;}
+.section{margin-bottom:22px;}
+.section-head{display:flex;align-items:center;justify-content:space-between;padding:0 24px 4px;}
+.section-head h2{margin:0;font-family:'Fraunces',serif;font-size:17px;font-weight:600;color:var(--ink);display:flex;align-items:center;gap:8px;}
+.section-head .tally{font-size:11px;color:var(--mist);font-weight:600;}
+.deal-row{display:flex;gap:12px;overflow-x:auto;padding:18px 24px 4px;scrollbar-width:none;}
+.deal-row::-webkit-scrollbar{display:none;}
+.deal-card{flex-shrink:0;width:142px;background:var(--card);border-radius:16px;box-shadow:0 1px 2px rgba(28,38,32,.06);position:relative;cursor:pointer;}
+.rest-tab{position:absolute;top:-10px;left:50%;transform:translateX(-50%);background:var(--brand);color:#fff;font-size:10px;font-weight:700;padding:4px 11px;border-radius:20px;white-space:nowrap;box-shadow:0 2px 5px rgba(0,0,0,.2);z-index:2;}
+.deal-thumb{height:88px;border-radius:16px 16px 0 0;background:var(--brand);background:linear-gradient(150deg,var(--brand) 0%,rgba(0,0,0,.45) 160%);display:flex;align-items:center;justify-content:center;font-size:34px;position:relative;margin-top:11px;}
+.price-chip{position:absolute;top:8px;left:8px;background:var(--card);border-radius:8px;padding:3px 7px 4px;line-height:1.05;}
+.price-chip .amt{display:block;font-size:12.5px;font-weight:700;color:var(--ink);}
+.price-chip .tax{display:block;font-size:8px;color:var(--mist);}
+.member-chip{position:absolute;top:8px;right:8px;background:var(--ink);color:var(--amber);font-size:8px;font-weight:700;padding:3px 6px;border-radius:6px;letter-spacing:.03em;}
+.deal-info{padding:10px 11px 12px;}
+.pickup-tag{display:inline-block;font-size:9.5px;font-weight:700;color:var(--brand);border:1px solid var(--brand);border-radius:20px;padding:2px 8px;margin-bottom:7px;}
+.deal-name{font-size:13px;font-weight:600;color:var(--ink);margin:0 0 4px;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+.deal-meta{font-size:10.5px;color:var(--mist);margin:0;}
+.card{background:var(--card);border-radius:18px;margin:0 24px 12px;padding:14px;box-shadow:0 1px 2px rgba(28,38,32,.06);border-left:4px solid var(--brand);}
+.card-top{display:flex;align-items:center;gap:11px;}
+.badge{width:38px;height:38px;border-radius:11px;background:var(--brand);color:#fff;display:flex;align-items:center;justify-content:center;font-family:'Fraunces',serif;font-weight:700;font-size:17px;flex-shrink:0;}
+.card-main{flex:1;min-width:0;}
+.card-main .name{margin:0;font-size:14.5px;font-weight:700;color:var(--ink);}
+.card-main .tier{margin:2px 0 0;font-size:11.5px;color:var(--mist);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.status-live{color:#2F7D4F;font-weight:700;}
+.points{text-align:right;flex-shrink:0;}
+.points .num{display:block;font-family:'Fraunces',serif;font-size:19px;font-weight:700;color:var(--ink);}
+.points .unit{display:block;font-size:9.5px;color:var(--mist);font-weight:600;}
+.card-actions{display:flex;gap:8px;margin-top:12px;}
+.card-actions button{flex:1;padding:8px;border-radius:10px;font-size:11.5px;font-weight:700;font-family:inherit;cursor:pointer;border:1px solid var(--hairline);}
+.collect-btn{background:var(--amber);border-color:var(--amber)!important;color:#fff;}
+.redeem-btn{background:transparent;color:var(--ink);}
+.card.dim{opacity:.5;border-left-color:var(--hairline);}
+.location-card{margin:4px 24px 8px;background:var(--card);border:1px solid var(--hairline);border-radius:14px;padding:12px 13px;display:flex;align-items:center;gap:11px;flex-shrink:0;}
+.location-card svg{width:19px;height:19px;color:var(--amber-deep);flex-shrink:0;}
+.location-text{flex:1;}
+.location-text .label{margin:0;font-size:10px;color:var(--mist);font-weight:600;text-transform:uppercase;letter-spacing:.04em;}
+.location-text .addr{margin:2px 0 0;font-size:13.5px;font-weight:600;color:var(--ink);}
+.toggle{display:flex;gap:6px;margin:8px 24px 4px;background:rgba(28,38,32,.06);padding:4px;border-radius:12px;flex-shrink:0;}
+.toggle button{flex:1;padding:8px;border:none;background:transparent;border-radius:9px;font-size:12.5px;font-weight:600;color:var(--mist);font-family:inherit;cursor:pointer;}
+.toggle button.active{background:var(--card);color:var(--ink);font-weight:700;box-shadow:0 1px 2px rgba(0,0,0,.08);}
+.section-label{margin:14px 24px 8px;font-size:10px;font-weight:700;color:var(--mist);letter-spacing:.06em;text-transform:uppercase;}
+.r-card{display:flex;align-items:center;gap:11px;background:var(--card);border-radius:14px;margin:0 24px 9px;padding:12px 13px;box-shadow:0 1px 2px rgba(28,38,32,.06);}
+.r-badge{width:34px;height:34px;border-radius:10px;background:var(--brand);color:#fff;display:flex;align-items:center;justify-content:center;font-family:'Fraunces',serif;font-weight:700;font-size:15px;flex-shrink:0;}
+.r-main{flex:1;min-width:0;}
+.r-main .name{margin:0;font-size:13.5px;font-weight:700;color:var(--ink);}
+.r-main .meta{margin:2px 0 0;font-size:11px;color:var(--mist);}
+.r-right{text-align:right;flex-shrink:0;}
+.r-right .eta{display:block;font-size:12.5px;font-weight:700;color:var(--ink);}
+.r-right .fee{display:block;font-size:10.5px;color:var(--mist);}
+.list-item{display:flex;align-items:center;justify-content:space-between;background:var(--card);border-radius:14px;margin:0 24px 9px;padding:14px 13px;box-shadow:0 1px 2px rgba(28,38,32,.06);}
+.list-item .name{font-size:13.5px;font-weight:600;color:var(--ink);}
+.list-item .val{font-size:11.5px;color:var(--mist);}
+.empty{text-align:center;padding:40px 30px;color:var(--mist);font-size:13px;line-height:1.5;}
+.bottom-nav{position:absolute;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--hairline);display:flex;padding:10px 0 22px;}
+.tab{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--mist);font-size:10.5px;font-weight:600;background:none;border:none;font-family:inherit;cursor:pointer;transition:transform .18s;}
+.tab svg{width:22px;height:22px;}
+.tab.active{color:var(--ink);font-weight:700;}
+.tab.active svg{color:var(--amber-deep);}
+.page{display:none;}
+.page.active{display:block;}
+</style>
+</head>
+<body>
+<div class="phone">
+  <div class="statusbar"><span>9:41</span><div class="icons"><span>&#128246;</span><span>&#128267;</span></div></div>
+
+  <div class="header">
+    <div class="eyebrow-row">
+      <h1 id="pageTitle">Home</h1>
+      <span class="count" id="pageCount"></span>
+    </div>
+    <p class="sub" id="pageSub"></p>
+  </div>
+
+  <div id="dealsControls" style="display:none;">
+    <div class="search-bar">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+      <input type="text" id="dealSearch" placeholder="What would you like to have today?">
+    </div>
+    <div class="chips" id="chips"></div>
+  </div>
+
+  <div id="orderControls" style="display:none;">
+    <div class="location-card">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s7-7.58 7-12.5A7 7 0 0 0 5 9.5C5 14.42 12 22 12 22z"/><circle cx="12" cy="9.5" r="2.3"/></svg>
+      <div class="location-text"><p class="label">Delivering to</p><p class="addr" id="addr">123 Yonge St, Toronto</p></div>
+    </div>
+    <div class="toggle">
+      <button class="active" id="btnDelivery">Delivery</button>
+      <button id="btnAhead">Order Ahead</button>
+    </div>
+  </div>
+
+  <div class="content">
+    <div class="page active" id="page-home"><div id="homeBody"></div></div>
+    <div class="page" id="page-deals"><div id="dealsBody"></div></div>
+    <div class="page" id="page-rewards"><div id="rewardsBody"></div></div>
+    <div class="page" id="page-order"><div id="orderBody"></div></div>
+    <div class="page" id="page-more"><div id="moreBody"></div></div>
+  </div>
+
+  <div class="bottom-nav">
+    <button class="tab active" data-p="home" data-t="Home">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10l9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Home</button>
+    <button class="tab" data-p="deals" data-t="Deals">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.6 13.4L12 22l-8.6-8.6A5 5 0 1 1 12 6.6a5 5 0 1 1 8.6 6.8z"/></svg>Deals</button>
+    <button class="tab" data-p="rewards" data-t="Rewards">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20"/></svg>Rewards</button>
+    <button class="tab" data-p="order" data-t="Order">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 3v8a3 3 0 0 0 6 0V3M8 11v10M16 3c-1.5 2-2 4-2 6s.5 3 2 3v9"/></svg>Order</button>
+    <button class="tab" data-p="more" data-t="More">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>More</button>
+  </div>
+</div>
+
+<script>
+var BRAND_VAR = {
+  "McDonald's":"--mcd","McDonald's Canada":"--mcd",
+  "Wendy's":"--wendys","Wendy's Canada":"--wendys",
+  "Harvey's":"--harv","Burger King Canada":"--bk","Burger King":"--bk",
+  "Popeyes Canada":"--popeyes","Pizza Pizza":"--pp","A&W":"--aw"
+};
+var CAT_ICON = {burgers:"\uD83C\uDF54",chicken:"\uD83C\uDF57",pizza:"\uD83C\uDF55",coffee:"\u2615",
+  breakfast:"\uD83E\uDD5E",sides:"\uD83C\uDF5F",drinks:"\uD83E\uDD64",other:"\uD83C\uDF81"};
+var CAT_NAME = {burgers:"Burgers & Combos",chicken:"Chicken",pizza:"Pizza",coffee:"Coffee",
+  breakfast:"Breakfast",sides:"Sides",drinks:"Drinks",other:"More Offers"};
+
+var allDeals=[], accounts=[], liveAccount=null, store=null, meta={}, chip="all", orderMode="delivery";
+
+function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");}
+function brandVar(b){return "var("+(BRAND_VAR[b]||"--generic")+")";}
+function initial(b){return (b||"?").replace(/[^A-Za-z]/,"").charAt(0).toUpperCase()||"?";}
+
+function dealCard(d,i){
+  var price = d.price!=null
+    ? '<div class="price-chip"><span class="amt">$'+d.price.toFixed(2)+'</span><span class="tax">+ tax</span></div>' : '';
+  var member = d.memberOnly ? '<div class="member-chip">MEMBER</div>' : '';
+  var avail = d.availability && d.availability!=="unknown" ? d.availability : "in app";
+  var meta2 = d.expiry ? "Expires "+esc(d.expiry) : "Value "+d.value_score+"/10";
+  return '<div class="deal-card" style="--brand:'+brandVar(d.brand)+'" onclick="openDeal('+i+')">'
+    +'<div class="rest-tab">'+esc(d.brand)+'</div>'
+    +'<div class="deal-thumb">'+(CAT_ICON[d.category]||CAT_ICON.other)+price+member+'</div>'
+    +'<div class="deal-info"><span class="pickup-tag">'+esc(avail)+'</span>'
+    +'<p class="deal-name">'+esc(d.title)+'</p>'
+    +'<p class="deal-meta">'+meta2+'</p></div></div>';
+}
+
+function openDeal(i){
+  var d=allDeals[i]; if(!d) return;
+  var L=[d.title,"",d.brand];
+  if(d.price!=null) L.push("$"+d.price.toFixed(2));
+  L.push("Available: "+d.availability);
+  if(d.tags&&d.tags.length) L.push("Tags: "+d.tags.join(", "));
+  L.push("Value score: "+d.value_score+"/10");
+  if(d.rawScore) L.push("Rule score: "+d.rawScore);
+  if(d.memberOnly) L.push("","Members only. Pulled from behind a login.");
+  alert(L.join("\n"));
+}
+
+function matches(d,q){
+  if(!q) return true;
+  var hay=[d.title,d.brand,d.category].concat(d.tags||[]).join(" ").toLowerCase();
+  return q.toLowerCase().split(/\s+/).every(function(w){return hay.indexOf(w)!==-1;});
+}
+function visible(){
+  var el=document.getElementById("dealSearch");
+  var q=el?(el.value||"").trim():"";
+  return allDeals.filter(function(d){
+    if(chip==="member") return d.memberOnly && matches(d,q);
+    if(chip!=="all" && d.category!==chip) return false;
+    return matches(d,q);
+  });
+}
+function setChip(c){chip=c;renderChips();renderDeals();}
+
+function renderChips(){
+  var cats={},hasMember=false;
+  allDeals.forEach(function(d){cats[d.category||"other"]=1;if(d.memberOnly)hasMember=true;});
+  var keys=["all"].concat(hasMember?["member"]:[]).concat(Object.keys(cats).sort());
+  document.getElementById("chips").innerHTML=keys.map(function(c){
+    var label=c==="all"?"All":c==="member"?"Members only":(CAT_NAME[c]||c);
+    return '<button class="chip'+(c===chip?" active":"")+'" onclick="setChip(\''+c+'\')">'+label+'</button>';
+  }).join("");
+}
+
+function sections(list){
+  var by={};
+  list.forEach(function(d){var c=d.category||"other";(by[c]=by[c]||[]).push(d);});
+  return Object.keys(by).map(function(c){
+    var items=by[c].sort(function(a,b){return b.value_score-a.value_score;});
+    return '<div class="section"><div class="section-head"><h2><span>'+(CAT_ICON[c]||CAT_ICON.other)+'</span>'
+      +(CAT_NAME[c]||c)+'</h2><span class="tally">'+items.length+'</span></div>'
+      +'<div class="deal-row">'+items.map(function(d){return dealCard(d,allDeals.indexOf(d));}).join("")+'</div></div>';
+  }).join("");
+}
+
+function renderDeals(){
+  var list=visible();
+  document.getElementById("dealsBody").innerHTML = list.length
+    ? sections(list)
+    : '<div class="empty">Nothing matches that.<br>Try <b>chicken</b>, <b>free</b>, or <b>nuggets</b>.</div>';
+}
+
+function renderHome(){
+  if(!allDeals.length){
+    document.getElementById("homeBody").innerHTML='<div class="empty">No deals yet.<br>Run <b>npm run deals</b></div>';
+    return;
+  }
+  var top=allDeals.slice().sort(function(a,b){return b.value_score-a.value_score;}).slice(0,8);
+  var member=allDeals.filter(function(d){return d.memberOnly;}).slice(0,8);
+  var html='<div class="section"><div class="section-head"><h2>Top picks for you</h2></div>'
+    +'<div class="deal-row">'+top.map(function(d){return dealCard(d,allDeals.indexOf(d));}).join("")+'</div></div>';
+  if(member.length){
+    html+='<div class="section"><div class="section-head"><h2>Only because you are signed in</h2>'
+      +'<span class="tally">'+member.length+'</span></div>'
+      +'<div class="deal-row">'+member.map(function(d){return dealCard(d,allDeals.indexOf(d));}).join("")+'</div></div>';
+  }
+  if(store&&store.status){
+    html+='<p class="section-label">Nearest store</p><div class="r-card" style="--brand:'+brandVar(store.brand)+'">'
+      +'<div class="r-badge">'+initial(store.brand)+'</div><div class="r-main"><p class="name">'+esc(store.brand)+'</p>'
+      +'<p class="meta">'+esc(store.storeLabel||"Closest location found by agent")+'</p></div>'
+      +'<div class="r-right"><span class="eta">'+esc(store.status)+'</span></div></div>';
+  }
+  document.getElementById("homeBody").innerHTML=html;
+}
+
+function renderRewards(){
+  var html="";
+  if(liveAccount&&liveAccount.loggedIn){
+    html+='<div class="card" style="--brand:'+brandVar(liveAccount.brand)+'"><div class="card-top">'
+      +'<div class="badge">'+initial(liveAccount.brand)+'</div><div class="card-main">'
+      +'<p class="name">'+esc(liveAccount.brand)+'</p>'
+      +'<p class="tier">'+esc(liveAccount.account.email||"")+'</p>'
+      +'<p class="tier status-live">LIVE \u00b7 session '+esc(String(liveAccount.sessionId).slice(0,8))+'</p>'
+      +'</div><div class="points"><span class="num">\u2713</span><span class="unit">linked</span></div></div>'
+      +'<div class="card-actions"><button class="collect-btn">Collect points</button>'
+      +'<button class="redeem-btn">Redeem rewards</button></div></div>';
+  }
+  accounts.forEach(function(a){
+    var memberCount=allDeals.filter(function(d){return d.memberOnly&&d.brand===a.brand;}).length;
+    html+='<div class="card" style="--brand:'+brandVar(a.brand)+'"><div class="card-top">'
+      +'<div class="badge">'+initial(a.brand)+'</div><div class="card-main">'
+      +'<p class="name">'+esc(a.brand)+'</p>'
+      +'<p class="tier">'+esc(a.email)+'</p>'
+      +'<p class="tier status-live">Account created by agent</p></div>'
+      +'<div class="points"><span class="num">'+(memberCount||"\u2713")+'</span>'
+      +'<span class="unit">'+(memberCount?"offers":"linked")+'</span></div></div>'
+      +'<div class="card-actions"><button class="collect-btn">Collect points</button>'
+      +'<button class="redeem-btn">Redeem rewards</button></div></div>';
+  });
+  (meta.brands||[]).forEach(function(b){
+    if(accounts.some(function(a){return a.brand===b.brand;})) return;
+    if(liveAccount&&liveAccount.brand===b.brand) return;
+    var why = b.brand.indexOf("McDonald")===0 ? "Rewards are app only, no web login" : "Deals scraped, account not linked";
+    html+='<div class="card dim" style="--brand:var(--generic)"><div class="card-top">'
+      +'<div class="badge" style="background:var(--hairline);color:var(--mist)">'+initial(b.brand)+'</div>'
+      +'<div class="card-main"><p class="name">'+esc(b.brand)+'</p><p class="tier">'+why+'</p></div>'
+      +'<div class="points"><span class="num" style="color:var(--mist)">\u2014</span>'
+      +'<span class="unit">not linked</span></div></div></div>';
+  });
+  document.getElementById("rewardsBody").innerHTML = html || '<div class="empty">No accounts linked yet.<br>Run <b>npm run login</b></div>';
+}
+
+var STORES=[
+  {name:"McDonald's",cat:"Burgers",rating:"4.5",eta:"15-25 min",fee:"$2.99 delivery",ahead:"Ready in 8 min"},
+  {name:"Wendy's",cat:"Burgers",rating:"4.3",eta:"20-30 min",fee:"$3.49 delivery",ahead:"Ready in 11 min"},
+  {name:"Harvey's",cat:"Burgers",rating:"4.6",eta:"10-20 min",fee:"$1.99 delivery",ahead:"Ready in 6 min"},
+  {name:"Burger King Canada",cat:"Burgers",rating:"4.2",eta:"18-28 min",fee:"$2.49 delivery",ahead:"Ready in 9 min"}
+];
+function renderOrder(){
+  var live = store && store.status ? store : null;
+  var html="";
+  if(live){
+    html+='<p class="section-label">Found by the agent</p><div class="r-card" style="--brand:'+brandVar(live.brand)+'">'
+      +'<div class="r-badge">'+initial(live.brand)+'</div><div class="r-main">'
+      +'<p class="name">'+esc(live.brand)+'</p><p class="meta">'+esc(live.storeLabel||"Closest store, picked live")+'</p></div>'
+      +'<div class="r-right"><span class="eta">'+esc(live.status)+'</span><span class="fee">live lookup</span></div></div>';
+  }
+  html+='<p class="section-label">'+(orderMode==="delivery"?"Delivering now":"Order ahead nearby")+'</p>';
+  html+=STORES.map(function(s){
+    return '<div class="r-card" style="--brand:'+brandVar(s.name)+'">'
+      +'<div class="r-badge">'+initial(s.name)+'</div><div class="r-main">'
+      +'<p class="name">'+esc(s.name)+'</p><p class="meta">'+s.cat+' \u00b7 '+s.rating+' \u2605</p></div>'
+      +'<div class="r-right"><span class="eta">'+(orderMode==="delivery"?s.eta:s.ahead)+'</span>'
+      +'<span class="fee">'+(orderMode==="delivery"?s.fee:"pickup")+'</span></div></div>';
+  }).join("");
+  html+='<p class="section-label">Sample times, live store lookup in progress</p>';
+  document.getElementById("orderBody").innerHTML=html;
+}
+
+function renderMore(){
+  var when=meta.generatedAt?new Date(meta.generatedAt).toLocaleString():"never";
+  var memberCount=allDeals.filter(function(d){return d.memberOnly;}).length;
+  document.getElementById("moreBody").innerHTML=
+     '<div class="list-item"><span class="name">Notification settings</span><span class="val">\u203A</span></div>'
+    +'<div class="list-item"><span class="name">Payment methods</span><span class="val">\u203A</span></div>'
+    +'<div class="list-item"><span class="name">Account manager</span><span class="val">'+(accounts.length+(liveAccount&&liveAccount.loggedIn?1:0))+' linked</span></div>'
+    +'<p class="section-label">Data</p>'
+    +'<div class="list-item"><span class="name">Public deals</span><span class="val">'+(allDeals.length-memberCount)+' offers</span></div>'
+    +'<div class="list-item"><span class="name">Member only deals</span><span class="val">'+memberCount+' offers</span></div>'
+    +'<div class="list-item"><span class="name">Last refresh</span><span class="val">'+when+'</span></div>'
+    +'<div class="list-item"><span class="name">Structured by AI</span><span class="val">'+(meta.structured?"yes":"no")+'</span></div>'
+    +(meta.sessionId?'<div class="list-item"><span class="name">Steel session</span><span class="val">'+esc(String(meta.sessionId).slice(0,8))+'</span></div>':'');
+}
+
+function getJSON(u){return fetch(u).then(function(r){if(!r.ok)throw 0;return r.json();}).catch(function(){return null;});}
+
+Promise.all([getJSON("deals.json"),getJSON("account-deals.json"),getJSON("account.json"),
+             getJSON("accounts.json"),getJSON("pick-restaurant.json")])
+.then(function(res){
+  var pub=res[0], mem=res[1], acct=res[2], accts=res[3], pick=res[4];
+
+  if(pub){ meta=pub; allDeals=(pub.deals||[]).slice(); }
+  if(!allDeals.length && pub && pub.brands){
+    pub.brands.forEach(function(b){(b.deals||[]).forEach(function(d){
+      allDeals.push(Object.assign({brand:b.brand,category:"other",value_score:5,memberOnly:false},d));});});
+  }
+  if(mem && mem.deals){
+    mem.deals.forEach(function(d){
+      allDeals.push(Object.assign({brand:mem.brand,category:"other",value_score:5},d,{memberOnly:true}));});
+    if(!meta.generatedAt) meta.generatedAt=mem.generatedAt;
+  }
+  liveAccount=acct;
+  accounts=(accts&&accts.users)?accts.users:[];
+  store=pick;
+
+  renderChips(); renderDeals(); renderHome(); renderRewards(); renderOrder(); renderMore();
+  updateHeader("home","Home");
+});
+
+function updateHeader(p,t){
+  document.getElementById("pageTitle").textContent=t;
+  var sub=document.getElementById("pageSub"), cnt=document.getElementById("pageCount");
+  var memberCount=allDeals.filter(function(d){return d.memberOnly;}).length;
+  if(p==="home"){sub.textContent=allDeals.length+" live offers, collected by cloud browser agents";cnt.textContent="";}
+  else if(p==="deals"){sub.textContent="Scraped, tagged, and ranked automatically";cnt.textContent=allDeals.length+" offers";}
+  else if(p==="rewards"){sub.textContent="Your loyalty cards, all in one wallet.";cnt.textContent=(accounts.length+(liveAccount&&liveAccount.loggedIn?1:0))+" linked";}
+  else if(p==="order"){sub.textContent="";cnt.textContent="";}
+  else {sub.textContent="";cnt.textContent=memberCount?memberCount+" member only":"";}
+}
+
+document.querySelectorAll(".tab").forEach(function(btn){
+  btn.addEventListener("click",function(){
+    var p=this.dataset.p;
+    document.querySelectorAll(".tab").forEach(function(b){b.classList.remove("active");});
+    document.querySelectorAll(".page").forEach(function(x){x.classList.remove("active");});
+    this.classList.add("active");
+    document.getElementById("page-"+p).classList.add("active");
+    document.getElementById("dealsControls").style.display = p==="deals"?"block":"none";
+    document.getElementById("orderControls").style.display = p==="order"?"block":"none";
+    updateHeader(p,this.dataset.t);
+  });
+});
+
+document.getElementById("dealSearch").addEventListener("input",renderDeals);
+document.getElementById("btnDelivery").addEventListener("click",function(){
+  orderMode="delivery";this.classList.add("active");
+  document.getElementById("btnAhead").classList.remove("active");renderOrder();});
+document.getElementById("btnAhead").addEventListener("click",function(){
+  orderMode="ahead";this.classList.add("active");
+  document.getElementById("btnDelivery").classList.remove("active");renderOrder();});
+</script>
+</body>
+</html>

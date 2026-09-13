@@ -1,0 +1,28 @@
+{
+  "name": "ffa",
+  "version": "1.0.0",
+  "description": "Every fast food reward and coupon in one app, collected by cloud browser agents.",
+  "type": "module",
+  "scripts": {
+    "check": "node src/check-setup.js",
+    "smoke": "node src/smoke-test.js",
+    "deals": "node src/run-deals.js",
+    "deals:raw": "node src/run-deals.js --raw",
+    "login": "node src/run-login.js",
+    "account": "node src/run-account.js",
+    "account:bk": "node src/run-account.js burger-king",
+    "account:popeyes": "node src/run-account.js popeyes",
+    "pick": "node src/run-pick-restaurant.js",
+    "pick:wendys": "node src/run-pick-restaurant.js wendys",
+    "pick:mcdonalds": "node src/run-pick-restaurant.js mcdonalds",
+    "serve": "node src/server.js"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.30.1",
+    "dotenv": "^16.6.1",
+    "express": "^4.19.2",
+    "imapflow": "^1.7.8",
+    "playwright": "^1.47.0",
+    "steel-sdk": "^0.8.0"
+  }
+}

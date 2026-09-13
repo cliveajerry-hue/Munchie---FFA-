@@ -1,0 +1,10 @@
+.env
+credentials.json
+node_modules/
+screenshots/
+deals.json
+account-deals.json
+account.json
+accounts.json
+pick-restaurant.json
+steel-profile.json
