@@ -1,10 +1,10 @@
+# Munchie
+
 Munchie pulls fast food deals and rewards into one app using cloud browser agents.
 
 **Tech stack:** Node.js, Express, Playwright, Steel.dev, Claude API
 
 **Team:** Co-built with one teammate at Battle of the Schools (UTMIST x WAT.ai).
-
-# FFA
 
 **Every fast food reward and coupon in one app, collected by cloud browser agents.**
 
@@ -72,8 +72,6 @@ npm run smoke                              # smallest real Steel run
 | `npm run account:bk` | Signs into Burger King, picks a store, pulls member only offers |
 | `npm run pick:wendys` | Guest store lookup, no sign in needed |
 | `npm run serve` | App at `localhost:3000`, old dashboard at `/dashboard` |
-
-Want to see the interface before running anything? Copy the files out of `sample-data/` into the project root and run `npm run serve`. That data is illustrative, not real.
 
 ---
 
