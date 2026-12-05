@@ -1,3 +1,9 @@
+Munchie pulls fast food deals and rewards into one app using cloud browser agents.
+
+**Tech stack:** Node.js, Express, Playwright, Steel.dev, Claude API
+
+**Team:** Co-built with one teammate at Battle of the Schools (UTMIST x WAT.ai).
+
 # FFA
 
 **Every fast food reward and coupon in one app, collected by cloud browser agents.**
